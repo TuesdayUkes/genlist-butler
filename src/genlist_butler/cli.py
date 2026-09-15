@@ -564,6 +564,12 @@ def main():
         help="Include/exclude the lyric-search checkbox (default: include)",
     )
     parser.add_argument(
+        "--all-extensions",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="If set, include files with all extensions (default: only known extensions)",
+    )
+    parser.add_argument(
         "--SortBy",
         choices=["date", "title", "userSelect"],
         default="title",
@@ -585,6 +591,7 @@ def main():
     filterMethod = args.filter
     showLineNumbers = args.line_numbers
     includeHtml = args.html
+    all_extensions = args.all_extensions
     showEasyFilter = args.onlyeasy
     showLyricFilter = args.includelyrics
     sortBy = args.SortBy
@@ -1236,7 +1243,7 @@ def main():
     allFiles = []
     # Use a single rglob call and filter more efficiently
     for p in Path(musicFolder).rglob("*"):
-        if p.suffix.lower() in extensions:
+        if all_extensions or p.suffix.lower() in extensions:
             allFiles.append(p.as_posix())
 
     # Determine which files should be filtered out for JavaScript handling

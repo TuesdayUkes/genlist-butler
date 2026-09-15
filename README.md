@@ -84,6 +84,7 @@ genlist ./music index.html --genPDF
 - `--forcePDF / --no-forcePDF` - Regenerate all PDFs even if they exist (default: no)
 - `--line-numbers / --no-line-numbers` - Include/exclude row numbers (default: include)
 - `--html / --no-html` - Include/exclude `.html` files in the catalog (default: include)
+- `--all-extensions / --no-all-extensions` - Include/exclude files with all extensions when scanning (default: exclude). Use this to include non-standard or custom file types in the generated catalog.
 
 ### Song Order File
 

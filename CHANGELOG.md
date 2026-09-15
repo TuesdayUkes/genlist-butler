@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Metadata-aware search that indexes `{title}`, `{subtitle}`, and `{keywords}` directives from ChordPro files
 - Optional "Include lyric search" toggle so large catalogs can disable lyric matching for faster filtering
 - Documentation updates covering the new search capabilities and ChordPro metadata best practices
+ - Added `--all-extensions` CLI flag (`--all-extensions` / `--no-all-extensions`) to include non-standard or custom file extensions when scanning (default: off). Documentation and tests updated accordingly.
 
 ## [1.0.0] - 2025-01-XX
 

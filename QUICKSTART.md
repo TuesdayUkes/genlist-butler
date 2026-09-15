@@ -49,6 +49,14 @@ By default, only the newest version of each file is shown:
 genlist-butler ./music index.html --filter none
 ```
 
+### Include Non-standard File Types
+
+If you have custom or non-standard file extensions that you want included in the catalog, use `--all-extensions`:
+
+```bash
+genlist-butler ./music index.html --filter none --all-extensions
+```
+
 ### Hide Only Marked Files
 
 Hide only files explicitly marked with `.hide` extension:
