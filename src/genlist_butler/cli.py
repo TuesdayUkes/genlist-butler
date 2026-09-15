@@ -647,6 +647,8 @@ def main():
 
         extensions = [".chopro", ".cho"]
         for p in Path(musicFolder).rglob("*"):
+            if not p.is_file():
+                continue
             if ext(p) in (extension.lower() for extension in extensions):
                 pdfFile = str(os.path.splitext(str(p))[0]) + ".pdf"
                 if not os.path.exists(pdfFile) or forceNewPDF:
@@ -1243,6 +1245,8 @@ def main():
     allFiles = []
     # Use a single rglob call and filter more efficiently
     for p in Path(musicFolder).rglob("*"):
+        if not p.is_file():
+            continue
         if all_extensions or p.suffix.lower() in extensions:
             allFiles.append(p.as_posix())
 
