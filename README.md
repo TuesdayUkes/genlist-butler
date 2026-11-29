@@ -52,7 +52,7 @@ Generate a catalog with default settings (newest versions only):
 genlist ./music index.html
 ```
 
-Show all file versions:
+Disable timestamp filtering (all timestamp versions are shown; `.hide` markers still apply):
 
 ```bash
 genlist ./music index.html --filter none
@@ -75,7 +75,7 @@ genlist ./music index.html --genPDF
 - `musicFolder` - Path to the directory containing music files
 - `outputFile` - Path where the HTML catalog will be written
 - `--filter [none|hidden|timestamp]` - Filtering method (default: timestamp)
-  - `none`: Show all files
+  - `none`: Disable timestamp filtering; always honor `.hide` markers
   - `hidden`: Hide files with `.hide` extension
   - `timestamp`: Show only newest versions based on git history
 - `--SortBy [title|date|userSelect]` - Sort order when no `songorder.txt` is present: `title` (default, alphabetical), `date` (newest-first by git commit date), or `userSelect` (start alphabetical and add a table checkbox to switch to date order)

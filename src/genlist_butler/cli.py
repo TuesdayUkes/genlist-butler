@@ -536,8 +536,8 @@ def main():
         "--filter",
         choices=["none", "hidden", "timestamp"],
         default="timestamp",
-        help="Filter method: 'none' (show all files), 'hidden' (hide files with .hide),"
-        " 'timestamp' (show newest versions only)",
+        help="Filter method: 'none' (disable timestamp filtering; always honor .hide),"
+        " 'hidden' (hide files with .hide), 'timestamp' (show newest versions only)",
     )
     parser.add_argument(
         "--line-numbers",
@@ -1214,18 +1214,11 @@ def main():
         }
     }
 
-    // Initialize with default filtering based on server-side filter method
-    // Hide additional versions by default unless filter method was "none"
-    const defaultFilterMethod = '"""
-        + filterMethod
-        + """';
-    if (defaultFilterMethod !== 'none') {
-        // Hide additional file versions by default
-        const additionalVersions = document.querySelectorAll('.additional-version');
-        additionalVersions.forEach(link => {
-            link.style.display = 'none';
-        });
-    }
+    // Hide additional versions marked by timestamp or .hide filtering by default
+    const additionalVersions = document.querySelectorAll('.additional-version');
+    additionalVersions.forEach(link => {
+        link.style.display = 'none';
+    });
 
     updateDateLabelVisibility();
 
@@ -1262,9 +1255,10 @@ def main():
     visibleByHide = removeHiddenFiles(allFiles)
     hiddenByHideFiles = set(allFiles) - set(visibleByHide)
 
-    # Apply the selected filtering method for the default view state
+    # Apply the selected filtering method for the default view state.
+    # .hide markers are always authoritative, including in "none" mode.
     if filterMethod == "none":
-        defaultHiddenFiles = set()
+        defaultHiddenFiles = hiddenByHideFiles
     elif filterMethod == "hidden":
         defaultHiddenFiles = hiddenByHideFiles
     elif filterMethod == "timestamp":

@@ -239,6 +239,46 @@ def test_cli_reveals_entirely_hidden_song_without_toggle(
     assert "Hidden%20Hit.pdf" in html_output
 
 
+def test_cli_none_filter_always_honors_hide_markers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A --filter none catalog must still mark same-folder .hide matches as hidden."""
+
+    music_dir = tmp_path / "music"
+    hidden_dir = music_dir / "old"
+    visible_dir = music_dir / "new"
+    hidden_dir.mkdir(parents=True)
+    visible_dir.mkdir(parents=True)
+
+    (hidden_dir / "Shared Song.pdf").write_text("hidden", encoding="utf-8")
+    (hidden_dir / "Shared Song.hide").write_text("", encoding="utf-8")
+    (visible_dir / "Shared Song.pdf").write_text("visible", encoding="utf-8")
+
+    output_file = tmp_path / "catalog.html"
+    argv = [
+        "genlist",
+        str(music_dir),
+        str(output_file),
+        "--no-intro",
+        "--no-line-numbers",
+        "--filter",
+        "none",
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    cli_main()
+
+    html_output = output_file.read_text(encoding="utf-8")
+    row_start = html_output.find("Shared Song")
+    assert row_start != -1
+    row_end = html_output.find("</tr>", row_start)
+    row_html = html_output[row_start:row_end]
+
+    assert "old/Shared%20Song.pdf" in row_html
+    assert 'class="additional-version"' in row_html
+    assert "new/Shared%20Song.pdf" in row_html
+
+
 def test_javascript_search_includes_title_metadata_and_lyrics_when_enabled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

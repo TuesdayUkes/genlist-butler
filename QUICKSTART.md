@@ -49,6 +49,8 @@ By default, only the newest version of each file is shown:
 genlist-butler ./music index.html --filter none
 ```
 
+This disables timestamp filtering, but `.hide` marker files still take effect.
+
 ### Include Non-standard File Types
 
 If you have custom or non-standard file extensions that you want included in the catalog, use `--all-extensions`:
