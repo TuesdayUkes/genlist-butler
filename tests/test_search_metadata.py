@@ -201,10 +201,10 @@ def test_cli_cache_busts_duplicate_urltxt_links(
     assert html_output.count(cache_buster_snippet) == 2
 
 
-def test_cli_reveals_entirely_hidden_song_without_toggle(
+def test_cli_excludes_song_hidden_by_hide_marker(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """If every download is hidden by .hide markers, render it without requiring the toggle."""
+    """A .hide marker excludes the matching file and its otherwise-empty song row."""
 
     music_dir = tmp_path / "music"
     music_dir.mkdir()
@@ -229,20 +229,14 @@ def test_cli_reveals_entirely_hidden_song_without_toggle(
 
     html_output = output_file.read_text(encoding="utf-8")
 
-    row_start = html_output.find("Hidden Hit")
-    assert row_start != -1
-    row_end = html_output.find("</tr>", row_start)
-    row_html = html_output[row_start:row_end]
-
-    assert "Show all versions" not in row_html
-    assert "additional-version" not in row_html
-    assert "Hidden%20Hit.pdf" in html_output
+    assert "Hidden Hit" not in html_output
+    assert "Hidden%20Hit.pdf" not in html_output
 
 
-def test_cli_none_filter_always_honors_hide_markers(
+def test_cli_none_filter_excludes_hide_marked_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A --filter none catalog must still mark same-folder .hide matches as hidden."""
+    """A .hide marker excludes only matching files, even when timestamp filtering is disabled."""
 
     music_dir = tmp_path / "music"
     hidden_dir = music_dir / "old"
@@ -269,14 +263,9 @@ def test_cli_none_filter_always_honors_hide_markers(
     cli_main()
 
     html_output = output_file.read_text(encoding="utf-8")
-    row_start = html_output.find("Shared Song")
-    assert row_start != -1
-    row_end = html_output.find("</tr>", row_start)
-    row_html = html_output[row_start:row_end]
-
-    assert "old/Shared%20Song.pdf" in row_html
-    assert 'class="additional-version"' in row_html
-    assert "new/Shared%20Song.pdf" in row_html
+    assert "old/Shared%20Song.pdf" not in html_output
+    assert "new/Shared%20Song.pdf" in html_output
+    assert 'class="additional-version"' not in html_output
 
 
 def test_javascript_search_includes_title_metadata_and_lyrics_when_enabled(

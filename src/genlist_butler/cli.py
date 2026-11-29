@@ -1243,17 +1243,17 @@ def main():
         if all_extensions or p.suffix.lower() in extensions:
             allFiles.append(p.as_posix())
 
-    # Determine which files should be filtered out for JavaScript handling
-    # Always include all files in HTML, but mark filtered ones with CSS classes
-    visibleFiles = allFiles
-
     # Determine which files would be filtered by timestamp filtering
     newestFiles = keepNewestVersionsOnly(allFiles)
     hiddenByTimestamp = set(allFiles) - set(newestFiles)
 
-    # Determine which files would be filtered by .hide files
+    # Remove .hide matches from the catalog entirely so they cannot be revealed
+    # by the additional-versions control.
     visibleByHide = removeHiddenFiles(allFiles)
     hiddenByHideFiles = set(allFiles) - set(visibleByHide)
+    visibleFiles = [
+        file for file in visibleByHide if ext(file).lower() not in markerExtensions
+    ]
 
     # Apply the selected filtering method for the default view state.
     # .hide markers are always authoritative, including in "none" mode.
@@ -1274,7 +1274,7 @@ def main():
     choproSearchIndex = defaultdict(
         lambda: {"keywords": set(), "titles": set(), "subtitles": set(), "lyrics": []}
     )
-    for filePath in allFiles:
+    for filePath in visibleFiles:
         if ext(filePath).lower() == ".chopro":
             metadata = extract_chopro_metadata(filePath)
             if not any(metadata.values()):
