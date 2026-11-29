@@ -10,7 +10,7 @@ A complete, production-ready Python package that transforms your `GenList.py` sc
 - **CLI Command**: `genlist-butler`
 - **Version**: 1.0.0
 - **License**: MIT
-- **Python Requirement**: 3.8+
+- **Python Requirement**: 3.11+
 
 ## 🎯 Key Design Decisions
 

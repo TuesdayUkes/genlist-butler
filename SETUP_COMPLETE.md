@@ -41,7 +41,7 @@ genlist-butler/
 ### 3. Configuration Files
 - ✅ `pyproject.toml` with all metadata
 - ✅ Dependencies specified (`first>=2.0.0`)
-- ✅ Python 3.8+ compatibility
+- ✅ Python 3.11+ compatibility
 - ✅ Entry point: `genlist-butler` command
 - ✅ Optional dev dependencies (pytest, black, flake8, mypy)
 
