@@ -201,6 +201,40 @@ def test_cli_cache_busts_duplicate_urltxt_links(
     assert html_output.count(cache_buster_snippet) == 2
 
 
+def test_cli_builds_multiple_links_from_one_urltxt_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Each label/URL pair in a .urltxt file should produce a download link."""
+
+    music_dir = tmp_path / "set"
+    music_dir.mkdir()
+    (music_dir / "Tune.chopro").write_text("{title: Tune}\nLa la", encoding="utf-8")
+    (music_dir / "Tune.urltxt").write_text(
+        "Main\nhttps://example.com/main\n"
+        "Alternate\nhttps://example.com/alternate?format=pdf\n"
+        "More\nhttps://example.com/more\n",
+        encoding="utf-8",
+    )
+    output_file = tmp_path / "catalog.html"
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["genlist", str(music_dir), str(output_file), "--no-intro", "--filter", "timestamp"],
+    )
+
+    cli_main()
+
+    html_output = output_file.read_text(encoding="utf-8")
+
+    assert 'href="https://example.com/main?cb=' in html_output
+    assert 'href="https://example.com/alternate?format=pdf&amp;cb=' in html_output
+    assert 'href="https://example.com/more?cb=' in html_output
+    assert ">Main</a>" in html_output
+    assert ">Alternate</a>" in html_output
+    assert ">More</a>" in html_output
+
+
 def test_cli_excludes_song_hidden_by_hide_marker(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

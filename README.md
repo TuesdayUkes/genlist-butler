@@ -110,7 +110,7 @@ GenList Butler scans for these file types:
 - `.pdf`
 - `.mscz` (MuseScore)
 - `.mp3`, `.m4a` (audio)
-- `.urltxt` (two-line link files: label on line 1, URL on line 2)
+- `.urltxt` (any number of links, written as alternating label and URL lines)
 - `.html` (optional, controlled by `--html`)
 
 Marker files (not listed as downloads):

@@ -1469,13 +1469,13 @@ def main():
 
                     if ext(i) == ".urltxt":
                         with open(i, "r") as urlFile:
-                            label = urlFile.readline().strip()
-                            address = urlFile.readline().strip()
-                        busted_address = append_cache_bust(address)
-                        htmlOutput.write(
-                            f'<a href="{escape(busted_address, quote=True)}"'
-                            f' target="_blank"{fileClass}>{escape(label)}</a><br>\n'
-                        )
+                            urlLines = [line.strip() for line in urlFile]
+                        for label, address in zip(urlLines[::2], urlLines[1::2]):
+                            busted_address = append_cache_bust(address)
+                            htmlOutput.write(
+                                f'<a href="{escape(busted_address, quote=True)}"'
+                                f' target="_blank"{fileClass}>{escape(label)}</a><br>\n'
+                            )
                     elif ext(i) in downloadExtensions:
                         url = str(i).replace(" ", "%20")
                         htmlOutput.write(
