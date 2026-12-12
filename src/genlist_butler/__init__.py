@@ -1,3 +1,3 @@
 """GenList Butler - HTML music catalog generator"""
 
-__version__ = "1.9.3"
+__version__ = "1.10.0"
